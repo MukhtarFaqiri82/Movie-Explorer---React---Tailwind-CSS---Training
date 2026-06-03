@@ -1,2 +1,5 @@
 @import "tailwindcss";
 
+* {
+    transition: 0.5s;
+}

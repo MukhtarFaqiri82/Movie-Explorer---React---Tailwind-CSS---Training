@@ -2,8 +2,10 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import NavBar from "./NavBar";
 import Home from "./Home";
 import MovieTable from "./MovieTable";
+import { useState } from "react";
 
 const App = () => {
+  const [search , setSearch] = useState('')
   const movies = [
     {
       name: "Normal",
@@ -60,15 +62,18 @@ const App = () => {
       srcpic: "./Images/Baaghi1.jpg"
     }
   ]
+  const filteredMovies = movies.filter((movie) => {
+    return movie.name.toLowerCase().includes(search.toLowerCase())
+  })
 
 
   return (
     <main className="bg-black w-screen h-screen text-white flex flex-col  items-center gap-2">
       <BrowserRouter>
-      <NavBar />
+        <NavBar search={search} setSearch={setSearch} />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/movie" element={<MovieTable  movies={movies} />} />
+          <Route path="/movie" element={<MovieTable movies={filteredMovies} />} />
         </Routes>
       </BrowserRouter>
     </main>
